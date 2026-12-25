@@ -1,3 +1,3 @@
-const V='ax-1',A=['./','app.js','manifest.json','icon-192.png','icon-512.png'];
+const V='ax-2',A=['./','app.js','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A))));
 self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
